@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotação de Preços</title>
+</head>
+<body>
+    <h1>Àrea do Fornecedor</h1>
+
+    <form method="post">
+        <label>Nome da empresa:</label>
+        <input type="text" name="empresa" required> <br><br>
+        <table border="1">
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Seu Preço Unitário</th>
+            </tr>
+            {% for p in produtos %}
+            <tr>
+                <td>{{p.nome}}</td>
+                <td>{{p.quantidade}}</td>
+                <td>
+                    <input type="number" step="0.01" name="preco_{{p.id}}" placeholder="0.00">
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+        <br>
+        <button type="submit">Enviar Minha Melhor Oferta</button>
+    </form>
+</body>
+</html>

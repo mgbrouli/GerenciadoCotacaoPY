@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado da Cotação</title>
+</head>
+<body>
+    <h1>Vencedores da Cotação</h1>
+    <table border="1">
+        <tr>
+            <th>Produto</th>
+            <th>Vencedor</th>
+            <th>Preço Unit.</th>
+            <th>Total Item</th>
+        </tr>
+        {% for v in vencedores %}
+        <tr>
+            <td>{{ v.produto }}</td>
+            <td>{{ v.fornecedor }}</td>
+            <td>R$ {{ v.preco_vencedor }}</td>
+            <td>R$ {{ v.total_item }}</td>
+        </tr>
+        {% endfor %}
+    
+    </table>
+
+    <h2>Produtos em Falta (Nínguem Cotou)</h2>
+
+    <ul>
+        {% for f in faltas %}
+        <li style="color:red;">{{f.nome}}</li>
+        {%endfor%}
+    </ul>
+    <p><i>O arquivo "produtos_em_falta.txt" foi gerado na pasta do projeto.</i></p>
+    <br>
+    <a href="/">Voltar ao Início</a>
+</body>
+</html>
