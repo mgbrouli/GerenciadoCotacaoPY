@@ -7,22 +7,37 @@
 </head>
 <body>
     <h1>Vencedores da Cotação</h1>
-    <table border="1">
-        <tr>
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #ddd;">
             <th>Produto</th>
-            <th>Vencedor</th>
-            <th>Preço Unit.</th>
+            <th>QTD</th>
+            <th>Preco unit.</th>
             <th>Total Item</th>
         </tr>
-        {% for v in vencedores %}
-        <tr>
-            <td>{{ v.produto }}</td>
-            <td>{{ v.fornecedor }}</td>
-            <td>R$ {{ v.preco_vencedor }}</td>
-            <td>R$ {{ v.total_item }}</td>
-        </tr>
-        {% endfor %}
-    
+        </thead>
+        <tbody>
+            {% for fornecedor, itens in vencedores.items() %}
+                <tr style="background-color:  #f2f2f2; font-weight: bold;">
+                    <td colspan="4"  style="padding: 10;">
+                        FORNECEDOR: {{ fornecedor }}
+
+                    </td>
+                </tr>
+                {% for item in itens %}
+                    <tr>
+                        <td>{{ item.produto }}</td> 
+                        <td>R$ {{ "%.2f" | format(item.preco_vencedor) }}</td>
+                        <td>R$ {{ "%.2f" | format(item.total_item) }}</td>
+                    </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan="3" align="right"><strong>Subtotal {{ fornecedor }}:</strong></td>
+                    <td><strong>R$ {{ "%.2f"|format(itens|sum(attribute='total_item')) }}</strong></td>
+                 </tr>
+            {% endfor %}
+        </tbody>
+        
     </table>
 
     <h2>Produtos em Falta (Nínguem Cotou)</h2>

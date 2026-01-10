@@ -2,7 +2,7 @@ from model import Produto, Cotacao, db
 
 def processar_vencedores():
     todos_produtos = Produto.query.all()
-    vencedores = []
+    vencedores = {}
     faltas = []
 
 
@@ -19,14 +19,20 @@ def processar_vencedores():
         else:
             #Encontra a cotação com menor preco usando python
             melhor_oferta = min(ofertas, key=lambda x:x.preco)
-            vencedores.append({
+
+            vencedor_nome = melhor_oferta.fornecedor.nome_empresa
+
+            item_vencedor = {
                 'produto': prod.nome,
-                'quantidade': prod.quantidade,
                 'preco_vencedor': melhor_oferta.preco,
-                'fornecedor': melhor_oferta.fornecedor.nome_empresa,
                 'total_item': melhor_oferta.preco * prod.quantidade
-            })
-    
+            }
+
+            if vencedor_nome not in vencedores:
+                vencedores[vencedor_nome] = []
+
+            vencedores[vencedor_nome].append(item_vencedor)
+
     return vencedores, faltas
 
 
