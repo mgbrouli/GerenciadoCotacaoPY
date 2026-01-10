@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from model import db, Produto, Cotacao, Fornecedor
-from services import processar_vencedores, gerar_arquivo_faltas
+from services import processar_vencedores, gerar_arquivo_faltas, salvar_vencedores
 import os 
 
 
@@ -71,6 +71,7 @@ def fornecedor():
 def resultado():
     vencedores, faltas = processar_vencedores()
     gerar_arquivo_faltas(faltas)
+    salvar_vencedores(vencedores)
     return render_template('Resultado.html', vencedores=vencedores, faltas=faltas)
 
 

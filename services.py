@@ -1,4 +1,6 @@
 from model import Produto, Cotacao, db
+from datetime import datetime
+import locale
 
 def processar_vencedores():
     todos_produtos = Produto.query.all()
@@ -23,6 +25,7 @@ def processar_vencedores():
             vencedor_nome = melhor_oferta.fornecedor.nome_empresa
 
             item_vencedor = {
+                'id': prod.id,
                 'produto': prod.nome,
                 'preco_vencedor': melhor_oferta.preco,
                 'total_item': melhor_oferta.preco * prod.quantidade
@@ -44,3 +47,16 @@ def gerar_arquivo_faltas(faltas):
             f.write(f"ID: {item['id']} | Produto: {item['nome']} | Qtd: {item['quantidade']}\n")
 
     return "Aqruivo gerado com sucesso!!"
+
+
+def salvar_vencedores(vencedores):
+    locale.setlocale(locale.LC_TIME, 'Portuguese_Brazil')
+    now = datetime.now()
+    date_string = now.strftime("%d%B%Y-%I%M %p")
+    for names, prod in vencedores.items():  
+        with open(f"cotacao_{names}-{date_string}.csv", "w", encoding="utf-8") as f:
+            
+            f.write(f"ID,Produto,Preco\n")
+            for item in prod:
+                f.write(f"{item['id']},{item['produto']},{item['preco_vencedor']}\n")
+        

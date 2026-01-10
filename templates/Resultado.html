@@ -33,8 +33,14 @@
                 {% endfor %}
                 <tr>
                     <td colspan="3" align="right"><strong>Subtotal {{ fornecedor }}:</strong></td>
-                    <td><strong>R$ {{ "%.2f"|format(itens|sum(attribute='total_item')) }}</strong></td>
+                    <td><strong>R$ {{ "%.2f"|format(itens|sum(attribute='total_item')) }}</strong>
+                    <button>Exportar para PDF</button>
+                    </td>
+                    
                  </tr>
+                 
+
+                 
             {% endfor %}
         </tbody>
         
